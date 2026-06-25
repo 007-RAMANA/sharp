@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>sharp</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background:#e7f7df;
+    padding:20px;
+}
+
+.container{
+    max-width:600px;
+    margin:auto;
+}
+
+.logo{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.logo img{
+    width:180px;
+    border-radius:15px;
+}
+
+.title{
+    text-align:center;
+    font-size:40px;
+    font-weight:900;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    text-align:center;
+    font-size:24px;
+    font-style:italic;
+    margin-bottom:20px;
+}
+
+.card{
+    background:#fff;
+    border:2px dashed #000;
+    border-radius:25px;
+    padding:15px;
+    margin-bottom:20px;
+}
+
+.card img{
+    width:100%;
+    border-radius:20px;
+    margin-bottom:15px;
+}
+
+input, select, textarea{
+    width:100%;
+    padding:15px;
+    border:2px solid #000;
+    border-radius:15px;
+    font-size:18px;
+}
+
+textarea{
+    height:150px;
+    resize:none;
+}
+
+.topic-box{
+    background:#fff;
+    border:2px solid #000;
+    border-radius:25px;
+    padding:20px;
+    margin-bottom:20px;
+}
+
+.topic-box h2{
+    margin-bottom:15px;
+}
+
+button{
+    display:block;
+    width:250px;
+    margin:20px auto;
+    padding:15px;
+    border:none;
+    border-radius:50px;
+    background:#ffd400;
+    font-size:24px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+footer{
+    text-align:center;
+    margin-top:20px;
+    font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">
+<img src="logo.jpg">
+</div>
+
+<h1 class="title">UNGALA PATHI KONJAM SOLLUNGA</h1>
+<p class="subtitle">NAA READY SOLLA NEENGA READYA ? </p>
+
+<form id="suggestionForm">
+
+<div class="card">
+<img src="name_.png">
+<input type="text" id="name" placeholder="உங்கள் பெயர்" required>
+</div>
+
+<div class="card">
+<img src="number_.png">
+<input type="tel" id="phone" placeholder="Phone Number" required>
+</div>
+
+<div class="card">
+<img src="qualification_.png">
+<input type="text" id="qualification" placeholder="Qualification">
+</div>
+
+<div class="card">
+<img src="address.png">
+<select id="district">
+<option value="">Select District</option>
+<option>Ariyalur</option>
+<option>Chengalpattu</option>
+<option>Chennai</option>
+<option>Coimbatore</option>
+<option>Cuddalore</option>
+<option>Dharmapuri</option>
+<option>Dindigul</option>
+<option>Erode</option>
+<option>Kallakurichi</option>
+<option>Kancheepuram</option>
+<option>Kanniyakumari</option>
+<option>Karur</option>
+<option>Krishnagiri</option>
+<option>Madurai</option>
+<option>Mayiladuthurai</option>
+<option>Nagapattinam</option>
+<option>Namakkal</option>
+<option>Nilgiris</option>
+<option>Perambalur</option>
+<option>Pudukkottai</option>
+<option>Ramanathapuram</option>
+<option>Ranipet</option>
+<option>Salem</option>
+<option>Sivaganga</option>
+<option>Tenkasi</option>
+<option>Thanjavur</option>
+<option>Theni</option>
+<option>Thoothukudi</option>
+<option>Tiruchirappalli</option>
+<option>Tirunelveli</option>
+<option>Tirupathur</option>
+<option>Tiruppur</option>
+<option>Tiruvallur</option>
+<option>Tiruvannamalai</option>
+<option>Tiruvarur</option>
+<option>Vellore</option>
+<option>Viluppuram</option>
+<option>Virudhunagar</option>
+</select>
+</div>
+
+<div class="topic-box">
+<h2>Ethavathu sollitu ponga 😅</h2>
+<textarea id="topic" placeholder="say something"></textarea>
+</div>
+
+<button type="submit">Submit</button>
+
+</form>
+
+<footer>
+Made with ❤️
+</footer>
+
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+getFirestore,
+collection,
+addDoc
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* REPLACE WITH YOUR FIREBASE CONFIG */
+ const firebaseConfig = {
+    apiKey: "AIzaSyBs3jk4-eY6LZs7Q_bCgHC6QpZwZK23MDY",
+    authDomain: "sharp-9d1b8.firebaseapp.com",
+    projectId: "sharp-9d1b8",
+    storageBucket: "sharp-9d1b8.firebasestorage.app",
+    messagingSenderId: "665969663324",
+    appId: "1:665969663324:web:9507560df2a0f8d0c0f599"
+  };
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+document.getElementById("suggestionForm")
+.addEventListener("submit", async (e) => {
+
+e.preventDefault();
+
+try {
+
+await addDoc(collection(db,"suggestions"),{
+name: document.getElementById("name").value,
+phone: document.getElementById("phone").value,
+qualification: document.getElementById("qualification").value,
+district: document.getElementById("district").value,
+topic: document.getElementById("topic").value,
+createdAt: new Date()
+});
+
+alert("Submitted Successfully!");
+
+e.target.reset();
+
+} catch(error){
+
+alert("Error : " + error.message);
+
+}
+
+});
+</script>
+
+</body>
+</html>
